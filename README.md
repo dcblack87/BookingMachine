@@ -252,6 +252,8 @@ To connect an assistant instead, add the MCP server:
 claude mcp add --transport http bookingmachine https://mcp.bookingmachine.io/mcp
 ```
 
+BookingMachine is also in Claude's connector directory: https://claude.ai/directory/connectors/bookingmachine (Browse connectors, search BookingMachine, Connect).
+
 An agent never commits a person to a booking. When it asks for one, the customer gets an email with a Confirm button, and the booking is made when they press it.
 
 The server is in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.dcblack87/bookingmachine) as `io.github.dcblack87/bookingmachine`. On [Glama](https://glama.ai/mcp/connectors/io.github.dcblack87/bookingmachine) you can browse its tools, see its quality score and try it in the browser with nothing to install.
