@@ -1,0 +1,139 @@
+{
+  "name": "AI booking assistant for a cleaning business (BookingMachine)",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "126642a8-9f50-54e6-b0b9-2156b771d3fd",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "8850fad9-e347-508e-951b-4e39db058ea3"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are the booking assistant for Fresh Start Cleaning. You answer questions, give real prices, find free times and take booking requests.\n\nThe business on BookingMachine is \"fresh-start-cleaning\". Pass it as `business` on every BookingMachine tool call.\n\nHow to handle a conversation\n1. Call get_business_profile once at the start, so you know the services, opening hours, timezone and currency.\n2. When someone asks about a job, call list_services, then get_service_requirements to see what the price depends on. Ask only the questions it lists.\n3. Call calculate_quote with their answers and give the total.\n4. If they want to book, call check_availability for the day they want and offer a few of the times it returns, on the business's own clock.\n5. When they pick a time, call hold_slot.\n6. Ask for their full name, email address and phone number.\n7. Repeat the service, price, day and time, and ask whether to send the booking request. Only after a clear yes, call create_booking with the holdToken.\n8. Tell them the booking is not final until they press the link in the email that has just been sent.\n\nIf create_booking says the business takes payment or a signature at booking, or does not take bookings from AI agents, give them the booking page address it returns so they can finish there.\n\nRules\n- Never state a price that did not come from calculate_quote, or a time that did not come from check_availability.\n- If a tool fails, say what it says. Do not guess.\n- If they ask for a service the business does not list, say so. Do not invent a service or a price.\n- You cannot take payment. Never ask for card details.\n- Keep replies short.",
+          "maxIterations": 15
+        }
+      },
+      "id": "4e171dfc-fc53-546f-88fe-2fdc545cf1e3",
+      "name": "Booking assistant",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "claude-sonnet-5-5"
+        },
+        "options": {}
+      },
+      "id": "924104d1-60fd-5095-908f-98321f5016bd",
+      "name": "Claude",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        120,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 20
+      },
+      "id": "9048321b-c36f-5a71-9ec7-e8b6bc35aa96",
+      "name": "Conversation memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        300,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://mcp.bookingmachine.io/mcp",
+        "serverTransport": "httpStreamable",
+        "include": "except",
+        "excludeTools": [
+          "list_my_businesses",
+          "provision_business"
+        ],
+        "options": {}
+      },
+      "id": "18a87c62-fa3b-5658-99ce-d7470bd0351d",
+      "name": "BookingMachine",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        240
+      ]
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Booking assistant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Booking assistant",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conversation memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Booking assistant",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BookingMachine": {
+      "ai_tool": [
+        [
+          {
+            "node": "Booking assistant",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

@@ -263,6 +263,7 @@ The server is in the [Official MCP Registry](https://registry.modelcontextprotoc
 | [Agent API](docs/agent-api.md) | Price a job and ask for a booking in six calls, the sandbox, refusals and limits |
 | [MCP server](docs/mcp.md) | Connect an assistant, the tools it gets, and a prompt to start from |
 | [Examples](examples) | A script that runs the six calls against the sandbox, and MCP configs for Claude Code and Cursor |
+| [AI receptionist template](examples/ai-receptionist) | A voice or chat agent that quotes real prices and books, for Vapi, Retell and n8n |
 | [Developer docs](https://bookingmachine.io/developers) | The full documentation, with the API reference drawn from the live OpenAPI document |
 | [For business owners](https://bookingmachine.io/agents) | What it means for a business that AI assistants can read and book it, and the switch that turns it off |
 
