@@ -145,6 +145,33 @@ Place these scripts anywhere after the gtag.js initialization. They don't need t
 
 GTM can't use click triggers for Shadow DOM elements. Use a **Custom Event** trigger instead.
 
+### Data layer events
+
+The widget can push its events to the data layer itself, with no listener code. Either:
+
+- install the widget with the [BookingMachine tag template](platform-guides.md#google-tag-manager), which does this by default, or
+- add `data-datalayer="dataLayer"` to the embed snippet (and to the AI booking assistant's snippet).
+
+| `dataLayer` event | When | Values |
+|-------------------|------|--------|
+| `bookingmachine_booking_confirmed` | Booking created and confirmed | `booking_id`, `booking_value`, `booking_currency`, `booking_service`, `booking_date`, `booking_time`, and an `ecommerce` object in GA4's purchase shape |
+| `bookingmachine_booking_pending` | Booking created on a widget where the business confirms by hand | The same `booking_*` values, no `ecommerce` |
+| `bookingmachine_quote_calculated` | 1.5 seconds after the customer's last change to the quote | `quote_total`, `quote_currency` |
+| `bookingmachine_lead_submitted` | Lead form submitted (quote mode) | none |
+| `bookingmachine_contact_submitted` | Contact details step completed | none |
+| `bookingmachine_step_viewed` | Customer moves to a new step | `booking_step`, `step_index`, `step_total` |
+| `bookingmachine_widget_loaded` | Widget config fetched | `business_name`, `booking_currency` |
+| `bookingmachine_chat_opened` | Visitor opens the AI booking assistant | none |
+| `bookingmachine_chat_lead` | The assistant takes a lead | none |
+| `bookingmachine_chat_booking` | The assistant takes a booking | none |
+| `bookingmachine_chat_rated` | Visitor rates an answer | `chat_rating` (`up` or `down`) |
+
+Names, emails and messages are never pushed. For a GA4 purchase, fire a GA4 Event tag named `purchase` on `bookingmachine_booking_confirmed` with **Send Ecommerce data** set to **Data Layer**.
+
+The same double-counting rule applies: if a Tag Manager, GA4 or Pixel id is set in Settings → Tracking, do not also report the same booking from these events.
+
+The rest of this section is the older route, for a snippet without `data-datalayer`: your own listener in a Custom HTML tag. Use one route or the other.
+
 ### 1. Push to dataLayer from the page
 
 Add a Custom HTML tag (trigger: All Pages) with:

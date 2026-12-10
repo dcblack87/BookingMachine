@@ -228,6 +228,22 @@ Booking payments are taken by the widget through Stripe, separately from Shopify
 
 ---
 
+## Google Tag Manager
+
+If the site already runs Google Tag Manager, add BookingMachine from there with the BookingMachine tag template. Nothing is pasted into the site and no Custom HTML tag is needed.
+
+1. Download `template.tpl` from [github.com/dcblack87/bookingmachine-gtm-template](https://github.com/dcblack87/bookingmachine-gtm-template).
+2. In Tag Manager, open **Templates**, click **New** in the Tag Templates box, open the menu at the top right and choose **Import**. Pick the file and save.
+3. Go to **Tags**, click **New** and choose **BookingMachine Booking Widget and AI Booking Assistant**.
+4. Enter your business slug, tick the booking widget, the AI booking assistant or both, and choose how the booking form appears: a floating Book Now button, a pop-up opened by your own buttons, or the full form inside an element of the page.
+5. Add the **All Pages** trigger, check it in Preview mode and publish.
+
+To open the booking form from your own buttons, set the first tag to **Pop-up opened by your own buttons**, then add a second BookingMachine tag set to **Open the booking panel** with a click trigger.
+
+The tag sends bookings, quotes and leads to the data layer. See [analytics.md](analytics.md#data-layer-events).
+
+---
+
 ## Custom HTML / Static Sites
 
 Paste the script tag anywhere in the page body:

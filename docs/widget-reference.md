@@ -34,8 +34,22 @@ The widget talks to the host that `embed.js` was loaded from, so load the script
 | `data-remember` | No | | Set to `off` to stop the widget remembering a customer's details on the device (for a shared tablet or kiosk) |
 | `data-source` | No | `widget` | Attribution string passed to bookings and leads (e.g. `homepage`, `landing-page`) |
 | `data-primary-color` | No | | Fallback hex color, used only when the business has no brand color saved. It does not override the colors set in the dashboard |
+| `data-target` | No | | A CSS selector. An `inline` widget, or a `modal` button, goes inside the first element that matches instead of where the script tag is. For scripts that are not placed in the page by hand |
+| `data-button` | No | | Set to `off` in `floating` or `modal` mode to draw no Book Now button. Your own buttons open the panel with `window.BookingMachine.open()` |
+| `data-label` | No | `Book Now` | The words on the Book Now button, up to 40 characters |
+| `data-datalayer` | No | | The name of a data layer, usually `dataLayer`. The widget's events are pushed to it. See [analytics.md](analytics.md#data-layer-events) |
 
 Renaming the business changes its slug. Copy the snippet again after a rename.
+
+### Settings on the script's address
+
+A tag manager adds the script itself and cannot set `data-` attributes on it. Every setting above can be given on the address instead, under the same name without `data-`:
+
+```
+https://bookingmachine.io/embed.js?business=your-slug&mode=floating&label=Get%20a%20price&datalayer=dataLayer
+```
+
+An attribute wins over the address when both are given. Google Tag Manager users do not need to build this address: the [BookingMachine tag template](platform-guides.md#google-tag-manager) does it.
 
 ### Colors and design
 
