@@ -30,6 +30,18 @@ BookingMachine is booking, quoting and payments for local service businesses: de
 
 It runs at [bookingmachine.io](https://bookingmachine.io) and is free to start. This page is the tour. The step-by-step guides are in the [help centre](https://bookingmachine.io/help), and the [developer docs](#for-developers) for the embed, the API and AI assistants are in this repository.
 
+<p align="center">
+  <a href="https://bookingmachine.io"><img src="docs/posters/cover.jpg" width="100%" alt="Poster: Get booked, paid and reviewed. The BookingMachine home page on a laptop and a phone, with 21 industries, 21 example sites and 29 free tools"></a>
+</p>
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/posters/quotes.jpg" alt="Poster: They see the price before they book. The booking form asks what changes the price and shows the total as the customer answers"></td>
+    <td width="33%"><img src="docs/posters/payments.jpg" alt="Poster: Paid before the van is packed. A deposit at booking, the balance charged when the job is marked done, paid out to the business's own Stripe account"></td>
+    <td width="33%"><img src="docs/posters/reviews.jpg" alt="Poster: Every finished job asks for a review. Stars, a line, a photo or a video, shown on the website"></td>
+  </tr>
+</table>
+
 ## Build it. Share it. Get paid.
 
 <table>
